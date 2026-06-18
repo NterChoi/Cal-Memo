@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
+import { MemosModule } from './memos/memos.module';
 import Joi from 'joi';
 
 @Module({
@@ -18,7 +19,7 @@ import Joi from 'joi';
         REDIS_PORT: Joi.number().required(),
       }), 
     }),
-    PrismaModule, AuthModule
+    PrismaModule, AuthModule, MemosModule
   ],
   controllers: [AppController],
   providers: [AppService],
